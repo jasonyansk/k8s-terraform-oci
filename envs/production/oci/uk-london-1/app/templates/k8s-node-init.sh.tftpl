@@ -86,7 +86,7 @@ export KUBECONFIG=/etc/kubernetes/admin.conf
 # `kubectl create`, not `apply` — Calico's CRDs are large enough that `apply`'s
 # last-applied-configuration annotation can exceed etcd's per-object size limit; Calico's own
 # docs use `create` for this manifest for that reason.
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.32.1/manifests/calico.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml
 
 # Workers can't self-join: the token/CA hash only exist after this init runs. Save the
 # command here and run it on each worker over SSH — see README.md.

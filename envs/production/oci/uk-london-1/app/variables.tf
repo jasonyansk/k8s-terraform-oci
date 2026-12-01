@@ -70,9 +70,9 @@ variable "instances" {
 
 # Kubernetes cluster bootstrap (kubeadm)
 variable "kubernetes_version" {
-  description = "Kubernetes minor version (major.minor, e.g. \"1.31\") to install from the pkgs.k8s.io apt repo. Check which version the CKA exam currently targets before bumping this."
+  description = "Kubernetes minor version (major.minor, e.g. \"1.37\") to install from the pkgs.k8s.io apt repo. Check which version the CKA exam currently targets before bumping this."
   type        = string
-  default     = "1.31"
+  default     = "1.37"
 }
 
 variable "pod_network_cidr" {
