@@ -4,9 +4,7 @@ Reusable Terraform configuration to provision network infrastructure and compute
 Infrastructure (OCI). Written for learning purposes, so it relies on the simplest possible setup: Security
 Token authentication and local state.
 
-The `production/uk-london-1` environment provisions a **3-node kubeadm Kubernetes cluster** (1 control-plane
-+ 2 workers) sized to fit entirely inside the OCI **Always Free** tier — a hands-on lab for CKA (Certified
-Kubernetes Administrator) study.
+The `production/uk-london-1` environment provisions a **3-node kubeadm Kubernetes cluster** (1 control-plane + 2 workers) for CKA (Certified Kubernetes Administrator) study. The compute configuration is designed to use OCI Always Free compute allocations where available, but the cluster is not entirely free: one storage volume currently incurs a charge. Treat this as a low-cost lab and check your OCI bill for the actual storage cost.
 
 ## Repository Structure
 
@@ -55,8 +53,7 @@ exam tests) and split across OCI's **two separate** Always Free compute pools:
   requirement as `init`, so these fit fine despite being far smaller than the control-plane. Both are
   x86_64 — a different architecture from the control-plane — which is itself decent CKA practice
   (mixed-arch scheduling considerations).
-- 150 GB of the 200 GB Always Free block volume allowance (boot + block volumes combined, across both
-  pools) is used. Networking (VCN, subnets, NSGs, Internet Gateway) is free regardless of tier.
+- The three nodes are configured with 150 GB of boot storage in total (50 GB per node). **One storage volume currently incurs a charge**, so do not assume that the full cluster is covered by OCI Always Free benefits. Confirm the billable volume, its size and its monthly cost in OCI Billing / Cost Analysis. Networking (VCN, subnets, NSGs and Internet Gateway) does not normally incur a charge.
 
 Each node's cloud-init (`app/templates/k8s-node-init.sh.tftpl`) disables swap, opens the host firewall
 (Oracle's Ubuntu images default-deny most inbound traffic at the iptables level even when the NSG allows
