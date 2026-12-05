@@ -67,6 +67,7 @@ module "instance" {
     private_ip         = each.value.private_ip
     pod_network_cidr   = var.pod_network_cidr
     kubernetes_version = var.kubernetes_version
+    kubernetes_patch_version = var.kubernetes_patch_version
   }))
 
   tags = merge(var.tags, each.value.additional_tags)

@@ -75,6 +75,12 @@ variable "kubernetes_version" {
   default     = "1.37"
 }
 
+variable "kubernetes_patch_version" {
+  description = "Kubernetes patch version (major.minor.patch, e.g. \"1.37.2\") to install on the nodes."
+  type    = string
+  default = "1.37.2"
+}
+
 variable "pod_network_cidr" {
   description = "Pod network CIDR passed to `kubeadm init`. Set to Calico's own default IP pool (192.168.0.0/16) so the stock calico.yaml manifest works unedited — CALICO_IPV4POOL_CIDR is commented out in that manifest, so Calico ignores this flag and always allocates from 192.168.0.0/16 regardless; changing this value alone would desync kubeadm's view of the pod CIDR from what Calico actually hands out."
   type        = string

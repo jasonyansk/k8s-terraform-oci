@@ -18,6 +18,7 @@ set -euxo pipefail
 exec > >(tee /var/log/k8s-node-init.log) 2>&1
 
 NODE_NAME="${node_name}"
+PACKAGE_VERSION="1.37.2-1.1"
 
 # --- disable swap (hard requirement for kubelet) ---
 swapoff -a
@@ -67,13 +68,14 @@ curl -fsSL "https://pkgs.k8s.io/core:/stable:/v${kubernetes_version}/deb/Release
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v${kubernetes_version}/deb/ /" \
   > /etc/apt/sources.list.d/kubernetes.list
 apt-get update
-apt-get install -y kubelet kubeadm kubectl
+apt-get install -y kubelet=$PACKAGE_VERSION kubeadm=$PACKAGE_VERSION kubectl=$PACKAGE_VERSION
 apt-mark hold kubelet kubeadm kubectl
 
 hostnamectl set-hostname "$NODE_NAME"
 
 %{ if is_control_plane }
 kubeadm init \
+  --kubernetes-version="v${kubernetes_patch_version}" \
   --pod-network-cidr="${pod_network_cidr}" \
   --apiserver-advertise-address="${private_ip}" \
   --node-name="$NODE_NAME"
