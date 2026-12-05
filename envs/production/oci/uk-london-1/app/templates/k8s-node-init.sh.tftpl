@@ -71,6 +71,11 @@ apt-get update
 apt-get install -y kubelet=$PACKAGE_VERSION kubeadm=$PACKAGE_VERSION kubectl=$PACKAGE_VERSION
 apt-mark hold kubelet kubeadm kubectl
 
+# --- bash-completion ---
+apt-get install -y bash-completion
+echo "source <(kubectl completion bash)" >> ~/.bashrc
+source ~/.bashrc
+
 hostnamectl set-hostname "$NODE_NAME"
 
 %{ if is_control_plane }
