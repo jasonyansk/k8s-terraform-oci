@@ -74,6 +74,7 @@ apt-mark hold kubelet kubeadm kubectl
 # --- bash-completion ---
 apt-get install -y bash-completion
 echo "source <(kubectl completion bash)" >> ~/.bashrc
+echo "alias k=kubectl" >> ~/.bashrc
 source ~/.bashrc
 
 hostnamectl set-hostname "$NODE_NAME"
