@@ -26,13 +26,13 @@ sed -ri '/\sswap\s/s/^#?/#/' /etc/fstab
 
 # --- host firewall: Oracle's Ubuntu images default-deny inbound except SSH/ICMP. The NSG
 # already scopes what can reach this box, so just let the host get out of its own way. ---
-#iptables -P INPUT ACCEPT
-#iptables -F INPUT
-#iptables -P FORWARD ACCEPT
-#iptables -F FORWARD
-#if command -v netfilter-persistent >/dev/null 2>&1; then
-#  netfilter-persistent save || true
-#fi
+iptables -P INPUT ACCEPT
+iptables -F INPUT
+iptables -P FORWARD ACCEPT
+iptables -F FORWARD
+if command -v netfilter-persistent >/dev/null 2>&1; then
+  netfilter-persistent save || true
+fi
 
 # --- kernel modules & sysctls required by the container network / kube-proxy ---
 cat <<'EOF' > /etc/modules-load.d/k8s.conf
